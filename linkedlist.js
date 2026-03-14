@@ -129,4 +129,55 @@ export class LinkedList {
             return '';
         }
     }
+
+    insertAt(index, ...values) {
+        if (index < 0 || index >= this.size()) {
+            throw new RangeError;
+        }
+
+        let tempNode;
+        let currentNode;
+        if (index == 0) {
+            tempNode = this._head;
+        } else {
+            currentNode = this._head;
+            let count = 0;
+            while (count < index - 1) {
+                currentNode = currentNode.nextNode;
+                count++;
+            }
+            tempNode = currentNode.nextNode;
+        }
+        for (let i = 0; i < values.length; i++) {
+            let newNode = new Node;
+            newNode.value = values[i];
+
+            if (index == 0 && i == 0) {
+                this._head = newNode;
+                currentNode = this._head;
+            }
+            currentNode.nextNode = newNode;
+            currentNode = newNode;
+            if (i == values.length - 1) {
+                newNode.nextNode = tempNode;
+            }
+        }
+    }
+
+    removeAt(index) {
+        if (index < 0 || index >= this.size()) {
+            throw new RangeError;
+        }
+        if (index == 0) {
+            this._head = this._head.nextNode;
+        } else {
+            let currentNode = this._head;
+            let count = 0;
+            while (count < index - 1) {
+                currentNode = currentNode.nextNode;
+                count++;
+            }
+            currentNode.nextNode =currentNode.nextNode.nextNode;
+        }
+    }
 }
